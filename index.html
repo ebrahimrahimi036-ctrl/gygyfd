@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lumina Furnishings | Modern Home Decor</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap');
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            scroll-behavior: smooth;
+        }
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background-color: #ef4444;
+            color: white;
+            font-size: 0.75rem;
+            padding: 2px 6px;
+            border-radius: 9999px;
+        }
+        .product-card:hover .product-overlay {
+            opacity: 1;
+        }
+    </style>
+</head>
+<body class="bg-stone-50 text-stone-900">
+
+    <!-- Navigation -->
+    <nav class="sticky top-0 z-50 bg-white/80 backdrop-blur-md border-b border-stone-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex-shrink-0 flex items-center">
+                    <span class="text-2xl font-bold tracking-tighter text-stone-800">LUMINA</span>
+                </div>
+                <div class="hidden md:flex space-x-8">
+                    <a href="#home" class="text-stone-600 hover:text-stone-900 transition-colors">Home</a>
+                    <a href="#shop" class="text-stone-600 hover:text-stone-900 transition-colors">Shop</a>
+                    <a href="#categories" class="text-stone-600 hover:text-stone-900 transition-colors">Categories</a>
+                    <a href="#about" class="text-stone-600 hover:text-stone-900 transition-colors">About</a>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <button class="p-2 text-stone-600 hover:text-stone-900"><i class="fa-solid fa-magnifying-glass"></i></button>
+                    <button onclick="toggleCart()" class="relative p-2 text-stone-600 hover:text-stone-900">
+                        <i class="fa-solid fa-bag-shopping text-xl"></i>
+                        <span id="cart-counter" class="cart-count">0</span>
+                    </button>
+                    <button class="md:hidden p-2 text-stone-600"><i class="fa-solid fa-bars"></i></button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative h-[80vh] flex items-center overflow-hidden">
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&q=80&w=2070" alt="Hero Image" class="w-full h-full object-cover">
+            <div class="absolute inset-0 bg-stone-900/30"></div>
+        </div>
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-white">
+            <h1 class="text-5xl md:text-7xl font-bold mb-6 leading-tight">Artistic Comfort <br>For Modern Living</h1>
+            <p class="text-xl mb-8 max-w-lg text-stone-100">Elevate your space with our curated collection of minimalist and sustainable furniture designed for the contemporary home.</p>
+            <div class="flex flex-wrap gap-4">
+                <a href="#shop" class="bg-white text-stone-900 px-8 py-4 rounded-full font-semibold hover:bg-stone-100 transition-colors">Shop Collection</a>
+                <a href="#" class="border-2 border-white text-white px-8 py-4 rounded-full font-semibold hover:bg-white/10 transition-colors">View Lookbook</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats/Features -->
+    <section class="py-12 bg-stone-100">
+        <div class="max-w-7xl mx-auto px-4 grid grid-cols-2 md:grid-cols-4 gap-8">
+            <div class="text-center">
+                <i class="fa-solid fa-truck-fast text-2xl mb-2 text-stone-600"></i>
+                <h3 class="font-bold">Free Shipping</h3>
+                <p class="text-sm text-stone-500">On orders over $500</p>
+            </div>
+            <div class="text-center">
+                <i class="fa-solid fa-shield-halved text-2xl mb-2 text-stone-600"></i>
+                <h3 class="font-bold">10 Year Warranty</h3>
+                <p class="text-sm text-stone-500">Quality guaranteed</p>
+            </div>
+            <div class="text-center">
+                <i class="fa-solid fa-leaf text-2xl mb-2 text-stone-600"></i>
+                <h3 class="font-bold">Eco-Friendly</h3>
+                <p class="text-sm text-stone-500">Sustainable materials</p>
+            </div>
+            <div class="text-center">
+                <i class="fa-solid fa-headset text-2xl mb-2 text-stone-600"></i>
+                <h3 class="font-bold">24/7 Support</h3>
+                <p class="text-sm text-stone-500">Expert assistance</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories -->
+    <section id="categories" class="py-20">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="flex justify-between items-end mb-12">
+                <div>
+                    <h2 class="text-3xl font-bold mb-2">Browse by Category</h2>
+                    <p class="text-stone-500">Find the perfect piece for every room</p>
+                </div>
+                <a href="#" class="text-stone-900 font-semibold border-b-2 border-stone-900 pb-1">View All</a>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="group relative h-80 overflow-hidden rounded-2xl cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1524758631624-e2822e304c36?auto=format&fit=crop&q=80&w=1000" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-stone-900/60 to-transparent"></div>
+                    <div class="absolute bottom-6 left-6 text-white">
+                        <h3 class="text-xl font-bold">Living Room</h3>
+                        <p class="text-sm opacity-80">120+ Products</p>
+                    </div>
+                </div>
+                <div class="group relative h-80 overflow-hidden rounded-2xl cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1595515106969-1ce29566ff1c?auto=format&fit=crop&q=80&w=1000" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-stone-900/60 to-transparent"></div>
+                    <div class="absolute bottom-6 left-6 text-white">
+                        <h3 class="text-xl font-bold">Bedroom</h3>
+                        <p class="text-sm opacity-80">85+ Products</p>
+                    </div>
+                </div>
+                <div class="group relative h-80 overflow-hidden rounded-2xl cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1583847268964-b28dc2f51f92?auto=format&fit=crop&q=80&w=1000" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-stone-900/60 to-transparent"></div>
+                    <div class="absolute bottom-6 left-6 text-white">
+                        <h3 class="text-xl font-bold">Dining</h3>
+                        <p class="text-sm opacity-80">50+ Products</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Shop/Products -->
+    <section id="shop" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl font-bold mb-4">Featured Products</h2>
+                <div class="flex justify-center gap-6 text-sm font-medium">
+                    <button onclick="filterProducts('all')" class="text-stone-900 border-b-2 border-stone-900 pb-1 px-2">All Products</button>
+                    <button onclick="filterProducts('chair')" class="text-stone-400 hover:text-stone-900 transition-colors pb-1 px-2">Chairs</button>
+                    <button onclick="filterProducts('table')" class="text-stone-400 hover:text-stone-900 transition-colors pb-1 px-2">Tables</button>
+                    <button onclick="filterProducts('sofa')" class="text-stone-400 hover:text-stone-900 transition-colors pb-1 px-2">Sofas</button>
+                </div>
+            </div>
+
+            <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Products will be injected by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 bg-stone-50 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="flex flex-col lg:flex-row items-center gap-16">
+                <div class="lg:w-1/2">
+                    <div class="relative">
+                        <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&q=80&w=1000" alt="About Image" class="rounded-2xl shadow-2xl relative z-10">
+                        <div class="absolute -top-10 -left-10 w-64 h-64 bg-stone-200 rounded-2xl -z-0"></div>
+                    </div>
+                </div>
+                <div class="lg:w-1/2">
+                    <h2 class="text-4xl font-bold mb-6">Crafting Comfort Since 1998</h2>
+                    <p class="text-stone-600 mb-6 text-lg leading-relaxed">
+                        We believe that a home is more than just a place to live—it's a sanctuary. Our mission is to provide high-quality, beautifully designed furniture that reflects your unique style and stands the test of time.
+                    </p>
+                    <p class="text-stone-600 mb-8 text-lg leading-relaxed">
+                        Every piece in our collection is meticulously crafted by skilled artisans using sustainable materials and ethical practices.
+                    </p>
+                    <div class="grid grid-cols-2 gap-8">
+                        <div>
+                            <span class="block text-3xl font-bold text-stone-900">25+</span>
+                            <span class="text-stone-500">Years of Experience</span>
+                        </div>
+                        <div>
+                            <span class="block text-3xl font-bold text-stone-900">10k+</span>
+                            <span class="text-stone-500">Happy Customers</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-stone-900 text-stone-300 py-20">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-16">
+                <div class="col-span-1 md:col-span-1">
+                    <h3 class="text-2xl font-bold text-white mb-6 tracking-tighter">LUMINA</h3>
+                    <p class="mb-6">Modern solutions for elegant living. Quality furniture for every corner of your home.</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="hover:text-white transition-colors"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#" class="hover:text-white transition-colors"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#" class="hover:text-white transition-colors"><i class="fa-brands fa-pinterest-p"></i></a>
+                        <a href="#" class="hover:text-white transition-colors"><i class="fa-brands fa-twitter"></i></a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="text-white font-bold mb-6 uppercase tracking-wider text-sm">Shop</h4>
+                    <ul class="space-y-4">
+                        <li><a href="#" class="hover:text-white transition-colors">Living Room</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Bedroom</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Kitchen & Dining</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Office</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Decor</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-white font-bold mb-6 uppercase tracking-wider text-sm">Help</h4>
+                    <ul class="space-y-4">
+                        <li><a href="#" class="hover:text-white transition-colors">Shipping Policy</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Returns & Refunds</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Privacy Policy</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Contact Us</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">FAQ</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-white font-bold mb-6 uppercase tracking-wider text-sm">Newsletter</h4>
+                    <p class="mb-4 text-sm">Subscribe to get special offers and first look at new arrivals.</p>
+                    <form class="flex flex-col gap-2">
+                        <input type="email" placeholder="Email address" class="bg-stone-800 border-none px-4 py-3 rounded-lg focus:ring-2 focus:ring-stone-400 outline-none">
+                        <button class="bg-white text-stone-900 font-bold py-3 rounded-lg hover:bg-stone-200 transition-colors">Subscribe</button>
+                    </form>
+                </div>
+            </div>
+            <div class="pt-8 border-t border-stone-800 flex flex-col md:row justify-between items-center gap-4 text-sm">
+                <p>&copy; 2023 Lumina Furnishings. All rights reserved.</p>
+                <div class="flex gap-4">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/5/5e/Visa_Inc._logo.svg" alt="Visa" class="h-6 opacity-50 grayscale hover:grayscale-0 transition-all cursor-pointer">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/2/2a/Mastercard-logo.svg" alt="Mastercard" class="h-6 opacity-50 grayscale hover:grayscale-0 transition-all cursor-pointer">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/b/b5/PayPal.svg" alt="Paypal" class="h-6 opacity-50 grayscale hover:grayscale-0 transition-all cursor-pointer">
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Cart Sidebar -->
+    <div id="cart-sidebar" class="fixed inset-y-0 right-0 w-full md:w-96 bg-white shadow-2xl z-[60] transform translate-x-full transition-transform duration-300">
+        <div class="flex flex-col h-full">
+            <div class="p-6 border-b border-stone-100 flex justify-between items-center">
+                <h2 class="text-xl font-bold">Your Cart</h2>
+                <button onclick="toggleCart()" class="text-stone-500 hover:text-stone-900"><i class="fa-solid fa-xmark text-2xl"></i></button>
+            </div>
+            <div id="cart-items" class="flex-1 overflow-y-auto p-6 space-y-6">
+                <!-- Cart items will be injected here -->
+                <p id="empty-cart-msg" class="text-center text-stone-500 mt-20">Your cart is empty.</p>
+            </div>
+            <div class="p-6 border-t border-stone-100">
+                <div class="flex justify-between items-center mb-6">
+                    <span class="text-stone-500">Subtotal</span>
+                    <span id="cart-total" class="text-2xl font-bold">$0.00</span>
+                </div>
+                <button class="w-full bg-stone-900 text-white font-bold py-4 rounded-xl hover:bg-stone-800 transition-colors mb-2">Checkout Now</button>
+                <button onclick="toggleCart()" class="w-full text-stone-500 font-medium py-2">Continue Shopping</button>
+            </div>
+        </div>
+    </div>
+    <div id="cart-overlay" onclick="toggleCart()" class="fixed inset-0 bg-black/50 z-50 hidden"></div>
+
+    <!-- Notification Toast -->
+    <div id="notification" class="fixed bottom-6 right-6 bg-stone-900 text-white px-6 py-4 rounded-xl shadow-2xl transform translate-y-24 opacity-0 transition-all duration-300 z-[100] flex items-center gap-3">
+        <i class="fa-solid fa-check-circle text-green-400"></i>
+        <span>Item added to cart!</span>
+    </div>
+
+    <script>
+        const products = [
+            { id: 1, name: "Nordic Lounge Chair", price: 450, category: "chair", image: "https://images.unsplash.com/photo-1592078615290-033ee584e267?auto=format&fit=crop&q=80&w=800" },
+            { id: 2, name: "Sleek Oak Desk", price: 890, category: "table", image: "https://images.unsplash.com/photo-1518455027359-f3f8164ba6bd?auto=format&fit=crop&q=80&w=800" },
+            { id: 3, name: "Velvet Emerald Sofa", price: 1250, category: "sofa", image: "https://images.unsplash.com/photo-1550254478-ead40cc54513?auto=format&fit=crop&q=80&w=800" },
+            { id: 4, name: "Minimalist Coffee Table", price: 320, category: "table", image: "https://images.unsplash.com/photo-1533090161767-e6ffed986c88?auto=format&fit=crop&q=80&w=800" },
+            { id: 5, name: "Eames Style Chair", price: 180, category: "chair", image: "https://images.unsplash.com/photo-1567538096630-e0c55bd6374c?auto=format&fit=crop&q=80&w=800" },
+            { id: 6, name: "Modular Sectional", price: 2100, category: "sofa", image: "https://images.unsplash.com/photo-1493663284031-b7e3aefcae8e?auto=format&fit=crop&q=80&w=800" },
+            { id: 7, name: "Wooden Bar Stool", price: 145, category: "chair", image: "https://images.unsplash.com/photo-1503602642458-232111445657?auto=format&fit=crop&q=80&w=800" },
+            { id: 8, name: "Industrial Dining Table", price: 950, category: "table", image: "https://images.unsplash.com/photo-1530018607912-eff2df114f11?auto=format&fit=crop&q=80&w=800" }
+        ];
+
+        let cart = [];
+
+        function renderProducts(filter = 'all') {
+            const grid = document.getElementById('product-grid');
+            grid.innerHTML = '';
+            
+            const filtered = filter === 'all' ? products : products.filter(p => p.category === filter);
+            
+            filtered.forEach(p => {
+                const card = `
+                    <div class="product-card group relative">
+                        <div class="aspect-square overflow-hidden rounded-2xl bg-stone-200 mb-4 relative">
+                            <img src="${p.image}" alt="${p.name}" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                            <div class="product-overlay absolute inset-0 bg-stone-900/10 opacity-0 transition-opacity flex items-end p-4">
+                                <button onclick="addToCart(${p.id})" class="w-full bg-white text-stone-900 font-bold py-3 rounded-xl shadow-lg translate-y-4 group-hover:translate-y-0 transition-transform">
+                                    Quick Add
+                                </button>
+                            </div>
+                        </div>
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <h3 class="font-bold text-stone-800">${p.name}</h3>
+                                <p class="text-stone-500 text-sm capitalize">${p.category}</p>
+                            </div>
+                            <span class="font-bold text-stone-900">$${p.price}</span>
+                        </div>
+                    </div>
+                `;
+                grid.innerHTML += card;
+            });
+        }
+
+        function filterProducts(category) {
+            renderProducts(category);
+            // Update active state in UI
+            const buttons = document.querySelectorAll('#shop button');
+            buttons.forEach(btn => {
+                if (btn.textContent.toLowerCase().includes(category)) {
+                    btn.classList.add('text-stone-900', 'border-b-2', 'border-stone-900');
+                    btn.classList.remove('text-stone-400');
+                } else {
+                    btn.classList.remove('text-stone-900', 'border-b-2', 'border-stone-900');
+                    btn.classList.add('text-stone-400');
+                }
+            });
+            // Handle 'All Products' button special case
+            if (category === 'all') {
+                buttons[0].classList.add('text-stone-900', 'border-b-2', 'border-stone-900');
+                buttons[0].classList.remove('text-stone-400');
+            }
+        }
+
+        function toggleCart() {
+            const sidebar = document.getElementById('cart-sidebar');
+            const overlay = document.getElementById('cart-overlay');
+            sidebar.classList.toggle('translate-x-full');
+            overlay.classList.toggle('hidden');
+        }
+
+        function addToCart(id) {
+            const product = products.find(p => p.id === id);
+            cart.push(product);
+            updateCartUI();
+            showNotification();
+        }
+
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            const container = document.getElementById('cart-items');
+            const counter = document.getElementById('cart-counter');
+            const totalEl = document.getElementById('cart-total');
+            const emptyMsg = document.getElementById('empty-cart-msg');
+            
+            counter.innerText = cart.length;
+            
+            if (cart.length === 0) {
+                container.innerHTML = '<p id="empty-cart-msg" class="text-center text-stone-500 mt-20">Your cart is empty.</p>';
+                totalEl.innerText = '$0.00';
+                return;
+            }
+
+            container.innerHTML = '';
+            let total = 0;
+            
+            cart.forEach((item, index) => {
+                total += item.price;
+                const itemEl = `
+                    <div class="flex gap-4 animate-fade-in">
+                        <img src="${item.image}" class="w-20 h-20 object-cover rounded-lg bg-stone-100">
+                        <div class="flex-1">
+                            <div class="flex justify-between">
+                                <h4 class="font-bold text-sm">${item.name}</h4>
+                                <button onclick="removeFromCart(${index})" class="text-stone-400 hover:text-red-500"><i class="fa-solid fa-trash-can text-xs"></i></button>
+                            </div>
+                            <p class="text-stone-500 text-xs mb-2 capitalize">${item.category}</p>
+                            <span class="font-bold">$${item.price}</span>
+                        </div>
+                    </div>
+                `;
+                container.innerHTML += itemEl;
+            });
+
+            totalEl.innerText = `$${total.toFixed(2)}`;
+        }
+
+        function showNotification() {
+            const notification = document.getElementById('notification');
+            notification.classList.remove('translate-y-24', 'opacity-0');
+            notification.classList.add('translate-y-0', 'opacity-100');
+            
+            setTimeout(() => {
+                notification.classList.add('translate-y-24', 'opacity-0');
+                notification.classList.remove('translate-y-0', 'opacity-100');
+            }, 2000);
+        }
+
+        // Initialize
+        renderProducts();
+    </script>
+</body>
+</html>
